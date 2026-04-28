@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<form action="/" method="get">
+    <input type="text" name="keyword" th:value="${keyword}">
+
+    <button type="submit">Search</button>
+</form>
+<br>
+<a href="/add"><button>ADD</button></a>
+<br>
+<table border="1" cellpadding="10" cellspacing="10">
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Artist</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="a:${artworks.content}">
+        <td th:text="${a.id}"></td>
+        <td th:text="${a.title}"></td>
+        <td th:text="${a.artist}"></td>
+        <td th:text="${#temporals.format(a.date,'dd/MM/yyyy')}"></td>
+        <td>
+            <a th:href="@{'/edit/' + ${a.id}}">Edit</a>
+            <a th:href="@{'/delete/' + ${a.id}}"
+            onclick="return confirm('Bạn có muốn xóa không?')">Delete</a>
+        </td>
+    </tr>
+</table>
+
+<p th:if="${artworks.totalElements == 0}">
+    Không có dữ liệu
+</p>
+<!--<div>-->
+<!--    <a th:if="${artworks.hasPrevious()}"-->
+<!--       th:href="@{/(page=${currentPage-1})}"-->
+<!--       keyword = ${keyword})}">prev</a>-->
+
+<!--</div>-->
+</body>
+</html>
